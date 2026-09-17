@@ -262,6 +262,20 @@ hr {
   background: #eeeeee;
 }
 
+/* Fade-in on load. Only active when js/fade-in.js has run (html.fade-ready),
+   so without JavaScript the photos just appear normally. */
+.fade-ready .gallery img,
+.fade-ready .project-photos img {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.fade-ready .gallery img.is-loaded,
+.fade-ready .project-photos img.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-ready .gallery img,
+  .fade-ready .project-photos img { transition: none; }
+}
+
 /* Lightbox */
 .lb-overlay {
   position: fixed;

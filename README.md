@@ -143,12 +143,21 @@ sub-locations:
 Drop the photo into `images/selected/` and append to `data/selected.json`:
 
 ```json
-{ "src": "images/selected/ireland-2025-06.jpg", "caption": "Ireland, 2025" }
+{ "src": "images/selected/ireland-2025-06.jpg", "caption": "Ireland, 2025", "width": 2400, "height": 1600 }
 ```
 
 Selected Work images are drawn from the projects, so name each one
 `<project-slug>-<NN>.jpg` after its source frame — that keeps it traceable.
 A one-off with no project keeps a short descriptive slug instead.
+
+## Image dimensions (no layout shift)
+
+Every photo carries its pixel `width` and `height` — in `data/selected.json`
+for the gallery, and as attributes on each `<img>` in the project pages. The
+browser uses them to reserve each image's space before it downloads, so the
+page doesn't jump as photos arrive; `js/fade-in.js` then fades each one in.
+When adding photos, include both numbers (the optimizer prints them). An image
+without them still works — it just won't have its space reserved.
 
 ## Lightbox
 
@@ -196,6 +205,7 @@ locally — it's only referenced by humans, not by the site itself.
 ├── css/styles.css
 ├── js/
 │   ├── music-filter.js
+│   ├── fade-in.js          ← reserves nothing itself; fades photos in on load
 │   └── lightbox.js
 ├── scripts/
 │   └── optimize_image.py   ← image optimizer (see "Image optimization")
