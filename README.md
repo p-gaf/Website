@@ -57,14 +57,15 @@ the hover tooltip:
 Also omit either streaming link if the track isn't on that platform; the row
 just shows the one that exists.
 
-The list sorts newest-first by `date` (ISO `YYYY-MM-DD`), falling back to
-`year` for anything without one. Keep `date` on new entries so ordering stays
-exact.
+Display order is the order of entries in the file — nothing is sorted
+automatically. Keep `date` (ISO `YYYY-MM-DD`) on entries anyway; it's the
+reference for where a new one should go.
 
 ### Scoring credits (film / commercial)
 
-Scored work uses the same file with a few different fields — `director`
-instead of `artist`, and `youtube`/`vimeo` instead of the streaming links:
+Scores live in the same file but render separately: they're hidden from All
+and the role filters, and appear only under **Scoring**, as full-width embedded
+players with the title above each one. Keep them at the end of the file.
 
 ```json
 {
@@ -73,21 +74,14 @@ instead of `artist`, and `youtube`/`vimeo` instead of the streaming links:
   "roles": ["scoring"],
   "date": "2024-11-22",
   "year": 2024,
-  "cover": "images/covers/night-shift.jpg",
   "youtube": "https://www.youtube.com/watch?v=AuajvywpoOc"
 }
 ```
 
-The byline renders as *Night Shift Short Film — Dir. Pranav Bhojwani*. For two
-directors, use one comma-separated string.
-
-Cover images for these are 16:9 video thumbnails rather than square album art.
-Pull them from `https://img.youtube.com/vi/<VIDEO_ID>/maxresdefault.jpg`
-(falling back to `hqdefault.jpg`) or, for Vimeo, from the oEmbed endpoint
-`https://vimeo.com/api/oembed.json?url=<video url>`. Crop to 16:9 and save at
-480x270 — `hqdefault` is 4:3 with letterbox bars that need cropping off. The
-renderer adds a `.wide` class to any entry with a `director`, sizing it 107x60
-instead of 60x60 (same height, wider).
+Use `"vimeo"` instead of `"youtube"` for Vimeo. Just paste the normal share link —
+the player URL is worked out from it. For unlisted Vimeo videos keep the hash
+(`https://vimeo.com/951900243/22bf2eba00`), otherwise the player won't load.
+No cover image needed.
 
 ## Adding a photography project
 
@@ -185,7 +179,7 @@ locally — it's only referenced by humans, not by the site itself.
 ```
 .
 ├── index.html              ← homepage
-├── discography.html        ← music + scoring credits, with filter
+├── discography.html        ← credits + filter; Scoring shows embedded players
 ├── music.html              ← redirect stub -> /discography
 ├── photography.html        ← selected work + projects list
 ├── projects/

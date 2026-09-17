@@ -16,28 +16,7 @@
     return roles.map(function (r) { return r.charAt(0).toUpperCase() + r.slice(1); }).join(", ");
   }
 
-  // Records credit an artist; scored films/commercials credit a director.
-  function byline(s) {
-    if (s.artist) return s.artist;
-    if (s.director) return "Dir. " + s.director;
-    return "";
-  }
-
-  // Cover art, or a 16:9 video thumbnail for scoring credits. Scored work has a
-  // single destination, so the thumbnail itself links to the video; records have
-  // two streaming links, so their cover stays a plain image.
-  function coverHtml(s) {
-    var video = s.youtube || s.vimeo;
-    var img = '<img class="cover' + (s.director ? ' wide' : '') + '"' +
-              ' src="' + escape(s.cover) + '"' +
-              ' alt="' + escape(s.title + (s.director ? " thumbnail" : " cover")) + '"' +
-              ' loading="lazy">';
-    if (!video) return img;
-    var where = s.youtube ? "YouTube" : "Vimeo";
-    return '<a class="cover-link" href="' + escape(video) + '" target="_blank"' +
-           ' rel="noopener noreferrer" title="' + escape("Watch " + s.title + " on " + where) + '">' +
-           img + '</a>';
-  }
+  function isScore(s) { return s.roles.indexOf("scoring") !== -1; }
 
   // Optional non-filterable aside, e.g. "(album cover)". When note_link is set
   // the text becomes a link to the related page, with a hover tooltip.
@@ -52,43 +31,76 @@
     return ' <span class="note">(' + inner + ')</span>';
   }
 
+  function songRow(s) {
+    var streams = [];
+    function link(url, label) {
+      return '<a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+    }
+    if (s.spotify) streams.push(link(s.spotify, "Spotify"));
+    if (s.apple_music) streams.push(link(s.apple_music, "Apple Music"));
+
+    return (
+      '<div class="song">' +
+        '<img class="cover" src="' + escape(s.cover) + '" alt="' + escape(s.title + " cover") + '" loading="lazy">' +
+        '<div class="meta">' +
+          '<span class="title">' + escape(s.title) + '</span> &mdash; ' +
+          '<span class="artist">' + escape(s.artist) + '</span><br>' +
+          '<span class="tags">' + escape(rolesLabel(s.roles)) + noteHtml(s) + '</span>' +
+          '<span class="year"> &middot; ' + escape(String(s.year)) + '</span>' +
+        '</div>' +
+        '<div class="streams">' + streams.join('<span class="sep">·</span>') + '</div>' +
+      '</div>'
+    );
+  }
+
+  // Player URL from the ordinary watch link, so songs.json only has to hold the
+  // link you'd share. Unlisted Vimeo videos need their privacy hash passed as ?h=.
+  function embedUrl(s) {
+    var m;
+    if (s.youtube && (m = s.youtube.match(/[?&]v=([\w-]{11})/))) {
+      return "https://www.youtube-nocookie.com/embed/" + m[1];
+    }
+    if (s.vimeo && (m = s.vimeo.match(/vimeo\.com\/(\d+)(?:\/(\w+))?/))) {
+      return "https://player.vimeo.com/video/" + m[1] + (m[2] ? "?h=" + m[2] : "");
+    }
+    return null;
+  }
+
+  function scoreBlock(s) {
+    var src = embedUrl(s);
+    return (
+      '<div class="score">' +
+        '<p class="score-title">' +
+          '<span class="title">' + escape(s.title) + '</span> &mdash; ' +
+          '<span class="artist">Dir. ' + escape(s.director) + '</span>' +
+          '<span class="year"> &middot; ' + escape(String(s.year)) + '</span>' +
+        '</p>' +
+        (src
+          ? '<div class="embed"><iframe src="' + escape(src) + '" title="' + escape(s.title) + '"' +
+            ' loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>'
+          : '') +
+      '</div>'
+    );
+  }
+
   function render() {
     var role = state.role;
-    var list = role === "all"
-      ? state.songs
-      : state.songs.filter(function (s) { return s.roles.indexOf(role) !== -1; });
+    var list, html;
 
-    if (list.length === 0) {
-      songsEl.innerHTML = "";
-      emptyEl.style.display = "";
-      return;
+    if (role === "scoring") {
+      // Scores are a separate body of work: shown only under their own filter,
+      // as full-width players rather than credit rows.
+      list = state.songs.filter(isScore);
+      html = list.map(scoreBlock).join("");
+    } else {
+      list = state.songs.filter(function (s) {
+        return !isScore(s) && (role === "all" || s.roles.indexOf(role) !== -1);
+      });
+      html = list.map(songRow).join("");
     }
-    emptyEl.style.display = "none";
 
-    songsEl.innerHTML = list.map(function (s) {
-      var streams = [];
-      function link(url, label) {
-        return '<a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
-      }
-      if (s.spotify) streams.push(link(s.spotify, "Spotify"));
-      if (s.apple_music) streams.push(link(s.apple_music, "Apple Music"));
-      if (s.youtube) streams.push(link(s.youtube, "YouTube"));
-      if (s.vimeo) streams.push(link(s.vimeo, "Vimeo"));
-      var streamsHtml = streams.join('<span class="sep">·</span>');
-
-      return (
-        '<div class="song">' +
-          coverHtml(s) +
-          '<div class="meta">' +
-            '<span class="title">' + escape(s.title) + '</span> &mdash; ' +
-            '<span class="artist">' + escape(byline(s)) + '</span><br>' +
-            '<span class="tags">' + escape(rolesLabel(s.roles)) + noteHtml(s) + '</span>' +
-            '<span class="year"> &middot; ' + escape(String(s.year)) + '</span>' +
-          '</div>' +
-          '<div class="streams">' + streamsHtml + '</div>' +
-        '</div>'
-      );
-    }).join("");
+    songsEl.innerHTML = html;
+    emptyEl.style.display = list.length ? "none" : "";
   }
 
   function setRole(role) {
@@ -121,7 +133,7 @@
     .catch(function (err) {
       songsEl.innerHTML =
         '<p style="font-style: italic; color: #a01a1a;">Could not load songs.json.' +
-        ' If you are previewing locally, serve the directory (e.g. <code>python3 -m http.server</code>) instead of opening the file directly.</p>';
+        ' If you are previewing locally, run <code>python3 scripts/serve.py</code> instead of opening the file directly.</p>';
       console.error(err);
     });
 })();

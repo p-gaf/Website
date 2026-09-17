@@ -15,17 +15,6 @@
     "apple_music": "https://music.apple.com/us/album/sorry/6793874991?i=6793874995"
   },
   {
-    "title": "Hing Wa Lee Jewelers",
-    "director": "Pranav Bhojwani",
-    "roles": [
-      "scoring"
-    ],
-    "date": "2025-11-13",
-    "year": 2025,
-    "cover": "images/covers/hing-wa-lee-jewelers.jpg",
-    "youtube": "https://www.youtube.com/watch?v=coPoW5kqsN8"
-  },
-  {
     "title": "Nobody Dances Anymore",
     "artist": "Sunrose",
     "roles": [
@@ -64,17 +53,6 @@
     "cover": "images/covers/please.jpg",
     "spotify": "https://open.spotify.com/track/0gRGhnQ6xik0hQwAzMCbqF",
     "apple_music": "https://music.apple.com/us/album/please/1819844043?i=1819844044"
-  },
-  {
-    "title": "Larchmont Jewelers",
-    "director": "Pranav Bhojwani",
-    "roles": [
-      "scoring"
-    ],
-    "date": "2025-06-18",
-    "year": 2025,
-    "cover": "images/covers/larchmont-jewelers.jpg",
-    "youtube": "https://www.youtube.com/watch?v=9YDbUSEgGng"
   },
   {
     "title": "Forget Me",
@@ -161,17 +139,6 @@
     "apple_music": "https://music.apple.com/us/album/pageantry/1795657576?i=1795657578"
   },
   {
-    "title": "Night Shift Short Film",
-    "director": "Pranav Bhojwani",
-    "roles": [
-      "scoring"
-    ],
-    "date": "2024-11-22",
-    "year": 2024,
-    "cover": "images/covers/night-shift.jpg",
-    "youtube": "https://www.youtube.com/watch?v=AuajvywpoOc"
-  },
-  {
     "title": "Stingray",
     "artist": "Sasha Fox",
     "roles": [
@@ -213,17 +180,6 @@
     "cover": "images/covers/haircut.jpg",
     "spotify": "https://open.spotify.com/track/6jGBuHsH7hjr7pVmQBe079",
     "apple_music": "https://music.apple.com/us/album/haircut/1782071913?i=1782071914"
-  },
-  {
-    "title": "House Flipper Short Film",
-    "director": "Ravi Anumukonda",
-    "roles": [
-      "scoring"
-    ],
-    "date": "2024-05-30",
-    "year": 2024,
-    "cover": "images/covers/house-flipper.jpg",
-    "vimeo": "https://vimeo.com/951900243/22bf2eba00"
   },
   {
     "title": "Vertigo",
@@ -281,5 +237,45 @@
     "cover": "images/covers/antics.jpg",
     "spotify": "https://open.spotify.com/track/4EpY3kA2pPoQNkiMU1WpBW",
     "apple_music": "https://music.apple.com/us/album/antics/1709690655?i=1709690986"
+  },
+  {
+    "title": "Hing Wa Lee Jewelers",
+    "director": "Pranav Bhojwani",
+    "roles": [
+      "scoring"
+    ],
+    "date": "2025-11-13",
+    "year": 2025,
+    "youtube": "https://www.youtube.com/watch?v=coPoW5kqsN8"
+  },
+  {
+    "title": "Larchmont Jewelers",
+    "director": "Pranav Bhojwani",
+    "roles": [
+      "scoring"
+    ],
+    "date": "2025-06-18",
+    "year": 2025,
+    "youtube": "https://www.youtube.com/watch?v=9YDbUSEgGng"
+  },
+  {
+    "title": "Night Shift Short Film",
+    "director": "Pranav Bhojwani",
+    "roles": [
+      "scoring"
+    ],
+    "date": "2024-11-22",
+    "year": 2024,
+    "youtube": "https://www.youtube.com/watch?v=AuajvywpoOc"
+  },
+  {
+    "title": "House Flipper Short Film",
+    "director": "Ravi Anumukonda",
+    "roles": [
+      "scoring"
+    ],
+    "date": "2024-05-30",
+    "year": 2024,
+    "vimeo": "https://vimeo.com/951900243/22bf2eba00"
   }
 ]
