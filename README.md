@@ -1,6 +1,6 @@
 # patrickgaffney.studio
 
-Hand-coded portfolio site. Static HTML, CSS, vanilla JS. No build step.
+Portfolio site, built with Claude Code. Static HTML, CSS, vanilla JS. No build step.
 
 ## Running locally
 
