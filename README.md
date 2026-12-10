@@ -36,8 +36,8 @@ Edit `data/songs.json` and append a new object. Drop the cover image into
 }
 ```
 
-`roles` can include any of: `production`, `mixing`, `engineering`, `mastering`,
-`scoring`.
+`roles` can include any of: `production`, `writing`, `engineering`, `mixing`,
+`mastering`, `scoring` (list them in that order, which is also the filter order).
 Any role that doesn't match one of the filter buttons just shows up in the tag
 line but isn't filterable — add a new filter button in `discography.html` if you
 want one.

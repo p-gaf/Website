@@ -1,5 +1,19 @@
 [
   {
+    "title": "Take Me",
+    "artist": "Sasha Fox",
+    "roles": [
+      "production",
+      "writing",
+      "engineering"
+    ],
+    "date": "2026-10-02",
+    "year": 2026,
+    "cover": "images/covers/take-me.jpg",
+    "spotify": "https://open.spotify.com/track/4MZsp94oThVbPDnA0EthC3",
+    "apple_music": "https://music.apple.com/us/album/take-me/6814486379?i=6814486380"
+  },
+  {
     "title": "Sorry",
     "artist": "Jane Dillon",
     "roles": [
@@ -31,8 +45,9 @@
     "artist": "Riley Russell",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2025-10-01",
     "year": 2025,
@@ -45,8 +60,9 @@
     "artist": "Riley Russell",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2025-07-02",
     "year": 2025,
@@ -59,8 +75,9 @@
     "artist": "Riley Russell",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2025-05-25",
     "year": 2025,
@@ -73,8 +90,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2025-08-01",
     "year": 2025,
@@ -87,8 +105,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2025-08-01",
     "year": 2025,
@@ -101,8 +120,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2025-08-01",
     "year": 2025,
@@ -115,8 +135,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2025-08-01",
     "year": 2025,
@@ -129,8 +150,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2025-02-14",
     "year": 2025,
@@ -143,8 +165,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2024-07-12",
     "year": 2024,
@@ -157,8 +180,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2024-06-01",
     "year": 2024,
@@ -171,8 +195,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
+      "writing",
       "engineering",
+      "mixing",
       "mastering"
     ],
     "date": "2024-11-29",
@@ -186,8 +211,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
+      "writing",
       "engineering",
+      "mixing",
       "mastering"
     ],
     "date": "2024-03-01",
@@ -214,8 +240,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
-      "engineering"
+      "writing",
+      "engineering",
+      "mixing"
     ],
     "date": "2023-10-31",
     "year": 2023,
@@ -228,8 +255,9 @@
     "artist": "Sasha Fox",
     "roles": [
       "production",
-      "mixing",
+      "writing",
       "engineering",
+      "mixing",
       "mastering"
     ],
     "date": "2023-09-29",
